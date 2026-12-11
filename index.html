@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(주)선문스마트테크 | AI 비전 검사 및 스마트팩토리 솔루션</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+  <style>
+    /* =========================================
+       1. Design Tokens & Reset (확정 컬러 3종 중심)
+       ========================================= */
+    :root {
+      --color-primary: #161B40;   /* 딥 일렉트릭 인디고 */
+      --color-accent: #00C2D1;    /* 사이버 시안 민트 */
+      --color-bg: #F6F8FB;        /* 클린 알루미늄 화이트 */
+      --color-surface: #FFFFFF;
+      --color-text-main: #161B40;
+      --color-text-body: #334155;
+      --color-text-muted: #64748B;
+      --color-border: #E2E8F0;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-badge: 6px;
+      --container-max: 1200px;
+      --transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text-body);
+      line-height: 1.65;
+      letter-spacing: -0.01em;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* =========================================
+       1-1. Fade In & Scroll Reveal (JS 활성 시에만 숨김 적용)
+       ========================================= */
+    @keyframes fadeInUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes ctaAccentPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 194, 209, 0.42), 0 6px 18px rgba(0, 194, 209, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(0, 194, 209, 0), 0 10px 24px rgba(0, 194, 209, 0.34);
+      }
+    }
+
+    .hero-fade-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    html.js-enabled .hero-fade-in {
+      opacity: 0;
+      animation: fadeInUpSoft 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    html.js-enabled .hero-fade-in.delay-1 { animation-delay: 0.08s; }
+    html.js-enabled .hero-fade-in.delay-2 { animation-delay: 0.16s; }
+    html.js-enabled .hero-fade-in.delay-3 { animation-delay: 0.24s; }
+    html.js-enabled .hero-fade-in.delay-4 { animation-delay: 0.32s; }
+
+    .reveal-item {
+      opacity: 1;
+      transform: none;
+    }
+
+    html.js-enabled .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    html.js-enabled .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 짧은 CTA 강조 */
+    .cta-emphasis {
+      position: relative;
+      animation: ctaAccentPulse 2.6s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      html.js-enabled .hero-fade-in,
+      html.js-enabled .reveal-item,
+      html.js-enabled .reveal-item.is-visible {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+      }
+
+      .cta-emphasis,
+      .solution-card,
+      .solution-thumb img,
+      .btn {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* =========================================
+       2. Buttons & Badges
+       ========================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 28px;
+      border-radius: var(--radius-btn);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+      letter-spacing: -0.015em;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 194, 209, 0.28);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #FFFFFF;
+    }
+
+    .btn-outline-light:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background-color: rgba(0, 194, 209, 0.08);
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+    }
+
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.375rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.3;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.0625rem;
+      color: var(--color-text-body);
+      max-width: 680px;
+    }
+
+    .section-header.center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       3. Navigation Header
+       ========================================= */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(22, 27, 64, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+    }
+
+    .header-cta {
+      padding: 10px 20px;
+      font-size: 0.9rem;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       4. Hero Section (메인 영역)
+       ========================================= */
+    .hero {
+      position: relative;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 164px 0 120px;
+      overflow: hidden;
+    }
+
+    .hero-bg-wrap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 62%;
+      height: 100%;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .hero-bg-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.55;
+    }
+
+    .hero-bg-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        #161B40 0%,
+        rgba(22, 27, 64, 0.88) 38%,
+        rgba(22, 27, 64, 0.35) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 680px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-badge);
+      background-color: rgba(0, 194, 209, 0.14);
+      border: 1px solid rgba(0, 194, 209, 0.4);
+      color: var(--color-accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+    }
+
+    .hero-title {
+      font-size: 3.125rem;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .hero-title span {
+      color: var(--color-accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.7;
+      margin-bottom: 40px;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      max-width: 540px;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 4px;
+    }
+
+    .highlight-item span {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* =========================================
+       5. Solutions Section (대표 상품 3개)
+       ========================================= */
+    .section {
+      padding: 120px 0;
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .solution-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .solution-card:hover {
+        border-color: var(--color-accent);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(22, 27, 64, 0.12);
+      }
+
+      .solution-card:hover .solution-thumb img {
+        transform: scale(1.06);
+      }
+
+      .solution-card:hover .solution-spec-badge {
+        background-color: var(--color-accent);
+        color: var(--color-primary);
+        border-color: var(--color-accent);
+      }
+
+      .solution-card:hover .solution-title {
+        color: var(--color-primary);
+      }
+    }
+
+    .solution-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background-color: #E2E8F0;
+      overflow: hidden;
+    }
+
+    .solution-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .solution-spec-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background-color: var(--color-primary);
+      color: var(--color-accent);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-badge);
+      border: 1px solid rgba(0, 194, 209, 0.35);
+      transition: var(--transition);
+    }
+
+    .solution-body {
+      padding: 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .solution-index {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .solution-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      word-break: keep-all;
+      transition: var(--transition);
+    }
+
+    .solution-summary {
+      font-size: 0.975rem;
+      color: var(--color-text-body);
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+
+    .solution-points {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .solution-point {
+      font-size: 0.925rem;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .solution-point strong {
+      display: inline-block;
+      color: var(--color-primary);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* =========================================
+       6. Differentiators Section (소개/차별점)
+       ========================================= */
+    .diff-section {
+      background-color: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .diff-card {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: var(--transition);
+    }
+
+    .diff-card:hover {
+      border-color: var(--color-accent);
+    }
+
+    .diff-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background-color: var(--color-primary);
+      color: var(--color-accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 24px;
+    }
+
+    .diff-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .diff-desc {
+      font-size: 0.975rem;
+      color: var(--color-text-body);
+      word-break: keep-all;
+    }
+
+    /* =========================================
+       7. FAQ Section
+       ========================================= */
+    .faq-list {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .faq-item.active {
+      border-color: var(--color-accent);
+      box-shadow: 0 8px 24px rgba(22, 27, 64, 0.05);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 24px 28px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: inherit;
+      font-size: 1.075rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      cursor: pointer;
+    }
+
+    .faq-q-prefix {
+      color: var(--color-accent);
+      margin-right: 8px;
+    }
+
+    .faq-toggle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: var(--color-bg);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      transition: var(--transition);
+    }
+
+    .faq-item.active .faq-toggle {
+      background-color: var(--color-accent);
+      color: var(--color-primary);
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-answer-inner {
+      padding: 0 28px 24px;
+      border-left: 3px solid var(--color-accent);
+      margin-left: 28px;
+      margin-right: 28px;
+      color: var(--color-text-body);
+      font-size: 0.975rem;
+      word-break: keep-all;
+    }
+
+    /* =========================================
+       8. CTA & Contact Section (문의 영역)
+       ========================================= */
+    .cta-section {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      padding: 120px 0;
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .cta-info .section-title {
+      color: #FFFFFF;
+    }
+
+    .cta-info .section-desc {
+      color: rgba(255, 255, 255, 0.82);
+      margin-bottom: 36px;
+      word-break: keep-all;
+    }
+
+    .cta-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .cta-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.975rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .check-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: rgba(0, 194, 209, 0.2);
+      color: var(--color-accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .demo-contact-box {
+      padding: 20px 24px;
+      border-radius: var(--radius-card);
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .demo-tag {
+      display: inline-block;
+      background-color: rgba(0, 194, 209, 0.2);
+      color: var(--color-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .form-card {
+      background-color: var(--color-surface);
+      color: var(--color-text-body);
+      border-radius: var(--radius-card);
+      padding: 40px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+    }
+
+    .form-card-title {
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .required {
+      color: var(--color-accent);
+      margin-left: 2px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      background-color: var(--color-bg);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(0, 194, 209, 0.16);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-btn);
+      background-color: var(--color-bg);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-primary);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .checkbox-item:hover {
+      border-color: var(--color-accent);
+    }
+
+    .checkbox-item input {
+      accent-color: var(--color-primary);
+      width: 16px;
+      height: 16px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 96px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.05rem;
+      margin-top: 8px;
+    }
+
+    .form-notice {
+      margin-top: 12px;
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      text-align: center;
+    }
+
+    .submit-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-btn);
+      background-color: rgba(0, 194, 209, 0.12);
+      border: 1px solid var(--color-accent);
+      color: var(--color-primary);
+      font-size: 0.925rem;
+      font-weight: 600;
+    }
+
+    .submit-feedback.show {
+      display: block;
+    }
+
+    /* =========================================
+       9. Footer
+       ========================================= */
+    .footer {
+      background-color: #101430;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 48px 0;
+      font-size: 0.875rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .footer-brand {
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-meta {
+      line-height: 1.8;
+    }
+
+    /* =========================================
+       10. Responsive Breakpoints
+       ========================================= */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .solutions-grid,
+      .diff-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-bg-wrap {
+        width: 100%;
+      }
+
+      .hero-bg-wrap::after {
+        background: rgba(22, 27, 64, 0.82);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 20px;
+      }
+
+      .nav-links,
+      .header-cta {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-primary);
+        padding: 24px 20px;
+        gap: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .hero {
+        padding: 132px 0 80px;
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .section,
+      .cta-section {
+        padding: 76px 0;
+      }
+
+      .section-title {
+        font-size: 1.75rem;
+      }
+
+      .form-row,
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-card {
+        padding: 28px 20px;
+      }
+
+      /* 모바일에서 CTA 펄스 및 Parallax 오프셋 비활성화 */
+      .cta-emphasis {
+        animation: none;
+        box-shadow: none;
+      }
+
+      .hero-bg-wrap {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <span class="logo-mark">SM</span>
+        <span>(주)선문스마트테크</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#solutions">핵심 솔루션</a>
+        <a href="#differentiators">도입 차별점</a>
+        <a href="#faq">자주 묻는 질문</a>
+        <a href="#contact">무료 현장 진단</a>
+      </nav>
+
+      <a href="#contact" class="btn btn-primary header-cta">도입 견적 문의</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-bg-wrap" id="heroParallax">
+      <img src="hero.jpg" alt="첨단 센서와 블루 톤 조명이 어우러진 스마트팩토리 자동화 생산 라인" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge hero-fade-in delay-1">
+          <span class="hero-badge-dot"></span>
+          <span>기존 라인 변경 없는 단 1일 초간편 설치</span>
+        </div>
+
+        <h1 class="hero-title hero-fade-in delay-2">
+          기존 생산 라인 변경 없이 <span>단 하루 만에</span>, AI로 불량률 제로에 도전하세요.
+        </h1>
+
+        <p class="hero-subtitle hero-fade-in delay-3">
+          중소 제조 현장에 딱 맞춘 합리적인 도입 비용으로 AI 외관 비전 검사부터 설비 예지보전, 모바일 공정 모니터링까지 한 번에 구축하는 (주)선문스마트테크의 실속형 스마트팩토리 솔루션입니다.
+        </p>
+
+        <div class="hero-actions hero-fade-in delay-4">
+          <a href="#contact" class="btn btn-primary cta-emphasis">무료 현장 진단 및 도입 견적 신청하기</a>
+          <a href="#solutions" class="btn btn-outline-light">3대 핵심 솔루션 살펴보기</a>
+        </div>
+
+        <div class="hero-highlights hero-fade-in delay-4">
+          <div class="highlight-item">
+            <strong>단 1일 설치</strong>
+            <span>기존 라인 구조 변경 및 가동 중단 최소화</span>
+          </div>
+          <div class="highlight-item">
+            <strong>0.05초 고속 검사</strong>
+            <span>AI 외관 판독 및 설비 이상 사전 감지</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Core Solutions Section (상품 영역) -->
+  <section class="section" id="solutions">
+    <div class="container">
+      <div class="section-header center reveal-item">
+        <span class="section-eyebrow">CORE SOLUTIONS</span>
+        <h2 class="section-title">현장의 문제를 해결하는 3가지 대표 솔루션</h2>
+        <p class="section-desc">
+          불량률 감소와 설비 가동 안정화를 고민하는 제조업 생산·품질 담당자를 위해 핵심 기능 중심으로 구성했습니다.
+        </p>
+      </div>
+
+      <div class="solutions-grid">
+        <!-- 상품 1 -->
+        <article class="solution-card reveal-item" style="transition-delay: 0ms;">
+          <div class="solution-thumb">
+            <img src="item1.png" alt="생산 라인 위 부품을 정밀 스캔하는 산업용 AI 비전 검사 카메라 모듈" onerror="this.style.display='none'" />
+            <span class="solution-spec-badge">0.05초 고속 외관 검사</span>
+          </div>
+          <div class="solution-body">
+            <span class="solution-index">SOLUTION 01</span>
+            <h3 class="solution-title">AI 불량 검출 비전 시스템</h3>
+            <p class="solution-summary">
+              이동 중인 제품을 촬영해 미세 불량을 자동으로 선별하고 알람 및 리젝트 연동을 지원하는 솔루션입니다.
+            </p>
+            <div class="solution-points">
+              <div class="solution-point">
+                <strong>특징</strong>0.05초 고속 외관 검사를 지원하는 비전 시스템
+              </div>
+              <div class="solution-point">
+                <strong>고객에게 좋은 점</strong>빠른 속도로 외관 검사를 진행해 불량률 감소와 검사 공정 자동화에 도움
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 상품 2 -->
+        <article class="solution-card reveal-item" style="transition-delay: 100ms;">
+          <div class="solution-thumb">
+            <img src="item2.png" alt="산업용 모터에 부착된 무선 진동·온도 예지보전 스마트 센서" onerror="this.style.display='none'" />
+            <span class="solution-spec-badge">진동·온도 이상 사전 감지</span>
+          </div>
+          <div class="solution-body">
+            <span class="solution-index">SOLUTION 02</span>
+            <h3 class="solution-title">실시간 설비 예지보전 센서</h3>
+            <p class="solution-summary">
+              설비의 진동·온도 데이터를 수집해 이상 징후를 감지하고 돌발 가동 중단을 줄이는 센서입니다.
+            </p>
+            <div class="solution-points">
+              <div class="solution-point">
+                <strong>특징</strong>설비의 진동과 온도 이상을 사전에 감지하는 센서
+              </div>
+              <div class="solution-point">
+                <strong>고객에게 좋은 점</strong>이상 징후를 미리 파악해 설비 중단 위험을 줄이고 안정적인 공정 운영에 기여
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 상품 3 -->
+        <article class="solution-card reveal-item" style="transition-delay: 200ms;">
+          <div class="solution-thumb">
+            <img src="item3.png" alt="모바일 실시간 생산량 확인이 가능한 스마트 공정 모니터링 대시보드" onerror="this.style.display='none'" />
+            <span class="solution-spec-badge">모바일 실시간 생산량 확인</span>
+          </div>
+          <div class="solution-body">
+            <span class="solution-index">SOLUTION 03</span>
+            <h3 class="solution-title">스마트 공정 모니터링 대시보드</h3>
+            <p class="solution-summary">
+              라인별 생산·품질 현황과 실시간 생산량을 한 화면에서 직관적으로 확인하는 모니터링 대시보드입니다.
+            </p>
+            <div class="solution-points">
+              <div class="solution-point">
+                <strong>특징</strong>모바일에서 실시간으로 생산량을 확인할 수 있는 모니터링 대시보드
+              </div>
+              <div class="solution-point">
+                <strong>고객에게 좋은 점</strong>현장에 상주하지 않아도 생산 현황을 빠르게 파악해 공정 대응을 수월하게 함
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Differentiators Section (소개/차별점 영역) -->
+  <section class="section diff-section" id="differentiators">
+    <div class="container">
+      <div class="section-header center reveal-item">
+        <span class="section-eyebrow">WHY SUNMOON SMART TECH</span>
+        <h2 class="section-title">스마트팩토리, 왜 (주)선문스마트테크여야 할까요?</h2>
+        <p class="section-desc">
+          복잡하고 비용 부담이 큰 대형 구축 방식이 아닌, 중소 제조 현장에 즉시 적용 가능한 실속형 표준을 제안합니다.
+        </p>
+      </div>
+
+      <div class="diff-grid">
+        <div class="diff-card reveal-item" style="transition-delay: 0ms;">
+          <div class="diff-icon-wrap">01</div>
+          <h3 class="diff-title">기존 라인 변경 없는 단 1일 설치</h3>
+          <p class="diff-desc">
+            대규모 설비 교체나 라인 레이아웃 변경이 필요 없습니다. 가동 중인 생산 라인에 모듈형으로 간편 부착하여 단 하루 만에 설치를 마치고 바로 운영할 수 있습니다.
+          </p>
+        </div>
+
+        <div class="diff-card reveal-item" style="transition-delay: 100ms;">
+          <div class="diff-icon-wrap">02</div>
+          <h3 class="diff-title">중소 제조 맞춤형 합리적 도입 비용</h3>
+          <p class="diff-desc">
+            불필요한 과잉 기능을 덜어내고 우리 공장에 꼭 필요한 핵심 검사·예지보전·모니터링 기능 위주로 구성해 중소 제조 현장에 맞는 합리적 도입 비용을 제시합니다.
+          </p>
+        </div>
+
+        <div class="diff-card reveal-item" style="transition-delay: 200ms;">
+          <div class="diff-icon-wrap">03</div>
+          <h3 class="diff-title">생산·품질 담당자 중심의 직관적 운영</h3>
+          <p class="diff-desc">
+            별도의 전문 IT 전담 인력이 없어도 현장 생산·품질 담당자가 직관적으로 데이터를 확인하고 불량 원인과 설비 이상에 즉시 대응할 수 있도록 설계했습니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ Section -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header center reveal-item">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">도입 전 가장 많이 궁금해하시는 질문</h2>
+        <p class="section-desc">
+          설치 일정부터 AI 모델 적용, 견적 절차까지 현장에서 자주 문의하시는 내용을 정리했습니다.
+        </p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item active">
+          <button class="faq-question" type="button">
+            <span><span class="faq-q-prefix">Q1.</span>정말 기존 생산 라인을 변경하지 않고 하루 만에 설치가 가능한가요?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer" style="max-height: 200px;">
+            <div class="faq-answer-inner">
+              네, 가능합니다. 기존 컨베이어나 설비에 거치대·모듈 형태로 비전 카메라와 센서를 부착하는 방식을 적용해 라인 구조 변경을 최소화하며, 사전 현장 진단을 거쳐 영업일 기준 1일 내 설치 및 동작 테스트를 완료합니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span><span class="faq-q-prefix">Q2.</span>우리 공장 제품처럼 불량 유형이 다양한 경우에도 AI 학습이 가능한가요?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              가능합니다. 양품 및 불량 샘플 데이터를 기반으로 현장 조명·컨베이어 환경에 맞춘 AI 비전 모델을 구성하며, 도입 이후에도 현장 데이터를 반영해 판독 기준을 세밀하게 조정할 수 있습니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span><span class="faq-q-prefix">Q3.</span>도입 비용과 견적은 어떤 기준으로 산정되나요?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              적용 대상 라인 수, 필요한 비전 카메라 및 예지보전 센서 수량, 기존 설비 연동 범위에 따라 맞춤형으로 견적을 산출합니다. 무료 현장 진단을 신청하시면 공정 확인 후 합리적인 도입 견적서를 안내해 드립니다.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">
+            <span><span class="faq-q-prefix">Q4.</span>기존 설비나 PLC, 사내 시스템과의 연동 조건은 어떻게 확인하나요?</span>
+            <span class="faq-toggle">+</span>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              엔지니어의 사전 현장 진단 단계에서 기존 설비 사양, 제어반(PLC) 인터페이스, 네트워크 환경을 함께 점검하여 최적의 연동 방식과 설치 일정을 확정합니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CTA & Contact Section -->
+  <section class="cta-section" id="contact">
+    <div class="container cta-grid">
+      <div class="cta-info reveal-item">
+        <span class="section-eyebrow">FREE ON-SITE DIAGNOSIS</span>
+        <h2 class="section-title">우리 공장에 딱 맞는 스마트팩토리, 무료 현장 진단으로 시작하세요.</h2>
+        <p class="section-desc">
+          전문 엔지니어가 현장을 방문해 공정 환경과 불량 원인을 진단하고, 우리 공장에 꼭 맞는 솔루션 구성과 합리적인 도입 견적을 제안해 드립니다.
+        </p>
+
+        <ul class="cta-checklist">
+          <li><span class="check-badge">✓</span>기존 라인 변경 없는 1일 설치 가능 여부 사전 점검</li>
+          <li><span class="check-badge">✓</span>제품·설비별 AI 비전 검사 및 예지보전 적용 범위 진단</li>
+          <li><span class="check-badge">✓</span>중소 제조 현장 맞춤형 도입 구성 및 견적서 제공</li>
+        </ul>
+
+        <div class="demo-contact-box">
+          <div style="margin-bottom: 6px;">
+            <span class="demo-tag">DEMO 안내</span><strong>상담 문의처 (확인 후 실제 정보로 교체 필요)</strong>
+          </div>
+          <div>전화 문의: 041-000-0000 (데모) | 이메일: contact@sunmoonsmart-demo.co.kr (데모)</div>
+        </div>
+      </div>
+
+      <div class="form-card reveal-item" style="transition-delay: 120ms;">
+        <h3 class="form-card-title">무료 현장 진단 및 도입 견적 신청</h3>
+        <form id="inquiryForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="company">회사명 <span class="required">*</span></label>
+              <input type="text" id="company" name="company" class="form-control" placeholder="예: (주)한국정밀" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="manager">담당자 성함 / 직급 <span class="required">*</span></label>
+              <input type="text" id="manager" name="manager" class="form-control" placeholder="예: 김민수 팀장" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="phone">연락처 <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" class="form-control" placeholder="예: 010-1234-5678" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">이메일</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="예: name@company.co.kr" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">관심 솔루션 (복수 선택 가능)</label>
+            <div class="checkbox-grid">
+              <label class="checkbox-item">
+                <input type="checkbox" name="solution" value="AI 불량 검출 비전 시스템" />
+                <span>AI 불량 검출 비전</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="solution" value="실시간 설비 예지보전 센서" />
+                <span>설비 예지보전 센서</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="solution" value="스마트 공정 모니터링 대시보드" />
+                <span>공정 모니터링 대시보드</span>
+              </label>
+              <label class="checkbox-item">
+                <input type="checkbox" name="solution" value="통합 패키지 상담" />
+                <span>통합 패키지 상담</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="message">주요 생산 품목 및 현장 고민 사항</label>
+            <textarea id="message" name="message" class="form-control" placeholder="예: 금속 사출 부품 외관 스크래치 검출 자동화 및 모터 이상 사전 감지를 검토 중입니다."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit cta-emphasis">무료 현장 진단 및 견적서 받기</button>
+          <p class="form-notice">신청 내용을 남겨주시면 담당 엔지니어 확인 후 순차적으로 연락드립니다.</p>
+
+          <div class="submit-feedback" id="submitFeedback"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">(주)선문스마트테크</div>
+        <div class="footer-meta">
+          대표자: [데모 표시] | 사업자등록번호: 000-00-00000 (데모) | 주소: 충청남도 아산시 [데모 주소]<br />
+          대표전화: 041-000-0000 (데모) | 이메일: contact@sunmoonsmart-demo.co.kr (데모)
+        </div>
+      </div>
+      <div class="footer-meta">
+        © (주)선문스마트테크. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 선택 기능 설정: 히어로 배경 Parallax (false로 바꾸면 비활성화)
+    const ENABLE_PARALLAX = true;
+
+    // 0. JS 활성 상태 표시 (JS 비활성 시에도 모든 콘텐츠가 기본적으로 보이도록 유지)
+    document.documentElement.classList.add('js-enabled');
+
+    // 1. IntersectionObserver 기반 Scroll Reveal (한 번만 부드럽게 등장)
+    (function initScrollReveal() {
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if (!revealEls.length) return;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -60px 0px',
+          threshold: 0.12
+        }
+      );
+
+      revealEls.forEach((el) => observer.observe(el));
+    })();
+
+    // 2. 선택형 Parallax (모바일 및 prefers-reduced-motion에서 자동 비활성화)
+    (function initOptionalParallax() {
+      const heroBg = document.getElementById('heroParallax');
+      if (!ENABLE_PARALLAX || !heroBg) return;
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const mobileQuery = window.matchMedia('(max-width: 768px)');
+      const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+
+      let ticking = false;
+
+      function isParallaxAllowed() {
+        return !reducedMotionQuery.matches && !mobileQuery.matches && !coarsePointerQuery.matches;
+      }
+
+      function updateParallax() {
+        ticking = false;
+        if (!isParallaxAllowed()) {
+          heroBg.style.transform = '';
+          return;
+        }
+        const scrollY = window.scrollY || window.pageYOffset || 0;
+        const offset = Math.min(scrollY * 0.18, 90);
+        heroBg.style.transform = `translate3d(0, ${offset}px, 0)`;
+      }
+
+      function onScroll() {
+        if (!isParallaxAllowed()) return;
+        if (!ticking) {
+          window.requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', updateParallax, { passive: true });
+      [reducedMotionQuery, mobileQuery, coarsePointerQuery].forEach((mq) => {
+        if (mq.addEventListener) mq.addEventListener('change', updateParallax);
+      });
+    })();
+
+    // 3. 모바일 내비게이션 토글
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // 4. FAQ 아코디언 인터랙션
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+
+        faqItems.forEach((otherItem) => {
+          otherItem.classList.remove('active');
+          otherItem.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('active');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // 5. 무료 현장 진단 및 견적 문의 폼 제출 처리 (데모 동작)
+    const inquiryForm = document.getElementById('inquiryForm');
+    const submitFeedback = document.getElementById('submitFeedback');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const company = document.getElementById('company').value.trim();
+      const manager = document.getElementById('manager').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const selectedSolutions = Array.from(
+        document.querySelectorAll('input[name="solution"]:checked')
+      ).map((el) => el.value);
+
+      const solutionText =
+        selectedSolutions.length > 0
+          ? selectedSolutions.join(', ')
+          : '맞춤 솔루션 상담';
+
+      submitFeedback.innerHTML =
+        `<strong>${company} (${manager}님)</strong>의 무료 현장 진단 및 견적 문의가 정상 접수되었습니다.<br>` +
+        `선택 항목: ${solutionText} / 회신 연락처: ${phone} (데모 화면 안내)`;
+      submitFeedback.classList.add('show');
+
+      inquiryForm.reset();
+    });
+  </script>
+</body>
+</html>
